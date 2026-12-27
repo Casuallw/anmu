@@ -20,8 +20,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Anmu">
 
+        <!-- Hidden from Recents: keeps background task cards uncluttered; the FGS keeps dimming alive
+             and the launcher icon, notification and QS tile reopen the control UI anytime. -->
         <activity
             android:name=".ui.MainActivity"
+            android:excludeFromRecents="true"
             android:exported="true"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Anmu"

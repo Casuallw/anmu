@@ -226,6 +226,7 @@ adb shell dumpsys meminfo com.anmu.dimmer | grep -E "TOTAL|Native Heap|Dalvik He
 - [ ] **H2** 启动/切换/通知调整时无 ANR 弹窗；FGS 在 5 秒内进入前台（系统无 `ForegroundServiceDidNotStartInTimeException`、无 `RemoteServiceException`）。
 - [ ] **H3** 合并后的 APK 权限仅含：`SYSTEM_ALERT_WINDOW`、`FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_SPECIAL_USE`、`POST_NOTIFICATIONS`（及系统/库自动合并项需逐项核对，不应有 `WAKE_LOCK`、网络、定位等）。
 - [ ] **H4** 静态审查项（并记录到 QA_REPORT）：FGS 5 秒契约与早退清理、权限撤销/无障碍开关迁移、静态实例清理、Activity 绑定生命周期、PendingIntent flags/requestCode 唯一、窗口 flags/alpha、R8 后组件保留、节流仅作用于通知/磁贴。
+- [ ] **R1 最近任务隐藏（v1.1.0）**：从桌面图标启动 → 按 Home 回桌面 → 打开最近任务：不应出现「暗幕」卡片（`adb shell dumpsys activity recents | grep -i com.anmu.dimmer` 无结果）；点状态通知或桌面图标能重新打开控制界面（不重复建任务）；遮罩在后台保持运行，清理其他任务后未中断。
 
 ---
 

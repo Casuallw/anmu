@@ -243,3 +243,14 @@ class DimService : Service() {
 - 本机初始无 Android SDK，有 Java 20 与系统 Gradle 9.8.2（注意：`~/.gradle/init.gradle` 含错误脚本 `mavelCentral()`，不要依赖全局 Gradle 配置；使用独立 `GRADLE_USER_HOME`（如 `/opt/gradle-home`）或清理逻辑）。
 - 目标：Android SDK（platform 35、build-tools 35.0.0、platform-tools）安装到 `/opt/android-sdk`；Gradle 8.11.1（与 AGP 8.7.3 兼容）可用；生成项目 wrapper（`gradlew` + `gradle/wrapper/*`）；`local.properties` 指向 SDK（不纳入源码包，仅本机构建用）。
 - 构建命令统一带 `GRADLE_USER_HOME=/opt/gradle-home ANDROID_HOME=/opt/android-sdk`。
+
+## 8. v1.1.0 变更：最近任务隐藏（2026-12-27）
+
+- `AndroidManifest.xml` 的 `MainActivity` 增加 `android:excludeFromRecents="true"`；版本升至 `versionCode 2 / versionName 1.1.0`（build 配置）。
+- 原因：遮罩由常驻前台服务持有，控制界面不需要留在最近任务卡片中——避免误划掉，也让任务列表更干净。
+- 行为约束：
+  - 不影响 `launchMode="singleTop"`；`MainActivity` 仍是唯一 Activity 与任务根，因此该标志覆盖整个任务。
+  - 不影响 `DimService` 的 `stopWithTask="false"`、`START_STICKY`、host 迁移、窗口 flags/alpha、通知与 QS 磁贴。
+  - 回到控制界面的入口保持不变：桌面图标、状态通知内容 Intent、深链/磁贴；从 launcher intent 重新打开复用现有任务，不重复建任务。
+- 兼容性：使用标准 manifest 属性，在 Android 8–15 均支持；个别深度定制 ROM 的任务列表实现可能有差异（不阻塞遮罩，只能影响卡片是否展示）。
+- 验证：API 31 软件模拟器实测 Overview 不显示「暗幕」卡片（含遮罩运行状态），后台进程与遮罩窗口持续，桌面图标可重新打开同一界面，见 QA_REPORT.md 阶段 5。

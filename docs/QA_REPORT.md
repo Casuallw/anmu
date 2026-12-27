@@ -1,6 +1,27 @@
-# 暗幕（Anmu）QA 报告（阶段 4 复测 · 当前结论）
+# 暗幕（Anmu）QA 报告（阶段 5 复测 · 当前结论）
 
-- 日期：2026-12-27
+## 阶段 5：v1.1.0 最近任务隐藏（2026-12-27）
+
+- 变更：`AndroidManifest.xml` 的 `MainActivity` 增加 `android:excludeFromRecents="true"`；`app/build.gradle.kts` 升至 `versionCode = 2 / versionName = "1.1.0"`；README / TESTING / DESIGN 同步。
+- 自动化：`:app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:lintRelease` BUILD SUCCESSFUL（1m19s）；JUnit 17/17；lint debug/release 均 0 issue。
+- Release APK：58,697 字节；SHA-256 `ccb1dfd7ce6fb340b1b003173664feef1ac12d0f87289693fb7893b847d8a389`；v2 签名通过，签名证书 SHA-256 与 v1.0.0 一致（`e6d4ad41…e0c1f`）；zipalign 16 KB 页对齐通过；`aapt2 dump xmltree` 确认 `excludeFromRecents(0x01010017)=true`、`versionCode=2`、`versionName=1.1.0`。
+- API 31 软件模拟器（`anmu31`，冷启动 165.8s）动态验证：
+  1. 在已装 v1.0.0（versionCode 1）的模拟器上 `adb install -r` 覆盖 v1.1.0 成功 → 同签名升级路径通过。
+  2. 从桌面图标启动，主界面正常（表盘、预设、±0.1% 微调、极暗卡片）；`ResumedActivity` 为 `MainActivity`，`Task #28`。
+  3. 按 Home → 点导航栏最近任务键打开 Overview：**界面只显示 Settings 卡片，没有「暗幕」卡片**（截图 `r1_overview3.png`）。
+  4. 授权悬浮窗后点「开启遮罩」：`AnmuDimOverlay` 窗口 `ty=APPLICATION_OVERLAY`、`alpha=0.5`、`shown=true`；通知为「遮罩运行中 · 50.0%」。
+  5. 遮罩运行中按 Home → 打开 Overview：整个 Overview 被遮罩压暗，仍**没有「暗幕」卡片**（截图 `r1_overview_active.png`）；进程仍存活（pid 1805）、`AnmuDimOverlay` 窗口仍在 → 无法从最近任务划掉，遮罩持续。
+  6. 从 Overview 经桌面图标（launcher intent）重新打开：显示「遮罩运行中」、主按钮为「关闭遮罩」，且只有同一个 task（#37）→ 可以回到控制界面、不会重复创建任务。
+  7. 点「关闭遮罩」：`AnmuDimOverlay` 窗口数量归 0。
+  8. `adb emu kill` 退出模拟器，无 emulator/qemu 残留（后台任务退出码 139 为 qemu 被 kill 的信号，属预期）。
+- 说明：`dumpsys activity recents` 是 AMS 内部列表，排除任务在不同时机可能仍被列出；是否展示以 Launcher3 Overview 实际界面截图为准（验证时未显示暗幕卡片）。
+- 本轮未覆盖：通知栏点击进入（PendingIntent 未改动，v1.0.0 已验证通知按钮与内容意图）、锁屏、Android 13–15、真机触摸与厂商 ROM 最近任务实现差异。
+- 证据：`/root/.codebuddy/artifact/emu5/` 下 `r1_launch.png`、`r1_recents.png`、`r1_overview3.png`、`r1_overview_active.png`、`r1_reopen_active.png`、`emu5.log`。
+
+---
+
+## 阶段 4 复测（2026-12-27，原文保留）
+
 - 角色：qa-engineer
 - 契约：[DESIGN.md](./DESIGN.md)；手工验收手册：[TESTING.md](./TESTING.md)
 - 本轮范围：对编排者修复 P0/P2/P3 后的最新构建做独立复核与 API 31 软件模拟器动态复测（启动、标准/极暗通道、调光交互、触摸穿透、通知按钮、无障碍回落与 P2 回归、旋转/生命周期、停止/强杀清理、Release R8 冒烟），并更新文档。
