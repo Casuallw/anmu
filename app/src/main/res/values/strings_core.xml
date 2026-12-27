@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_label">暗幕 · 极暗遮罩</string>
+    <string name="accessibility_description">仅用于承载极暗遮罩窗口，不读取屏幕内容、不处理无障碍事件、不申请手势能力。开启后遮罩上限可提升至 99.5%，触摸仍可正常穿透。</string>
+    <string name="tile_label">暗幕</string>
+    <string name="tile_subtitle_start">点击开启</string>
+    <string name="tile_subtitle_grant">点击授权</string>
+    <string name="tile_desc_active">暗幕遮罩运行中，强度 %1$s</string>
+    <string name="tile_desc_inactive_start">暗幕遮罩已关闭，点按开启</string>
+    <string name="tile_desc_inactive_grant">暗幕遮罩已关闭，点按授予悬浮窗权限</string>
+    <string name="notif_channel_name">遮罩运行状态</string>
+    <string name="notif_channel_description">显示暗幕遮罩的当前状态与快捷调节按钮</string>
+    <string name="notif_title_running">遮罩运行中 · %1$s</string>
+    <string name="notif_title_extreme">极暗遮罩 · %1$s</string>
+    <string name="notif_text">点按调整强度，或使用快捷设置磁贴开关</string>
+    <string name="notif_action_dim">调暗</string>
+    <string name="notif_action_bright">调亮</string>
+    <string name="notif_action_stop">关闭</string>
+</resources>

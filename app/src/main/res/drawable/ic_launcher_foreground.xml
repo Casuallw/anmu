@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crescent moon: warm disc with an offset cut-out, kept inside the 66dp safe zone. -->
+    <path
+        android:fillColor="#FFFFB45A"
+        android:fillType="evenOdd"
+        android:pathData="M32,54 A22,22 0 1,1 76,54 A22,22 0 1,1 32,54 Z M46,45 A19,19 0 1,1 84,45 A19,19 0 1,1 46,45 Z" />
+    <!-- A single small star to the upper right. -->
+    <path
+        android:fillColor="#FFFFD79A"
+        android:pathData="M70.8,35 A2.2,2.2 0 1,1 75.2,35 A2.2,2.2 0 1,1 70.8,35 Z" />
+</vector>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">暗幕</string>
+
+    <!-- 顶部品牌区 -->
+    <string name="ui_subtitle">压暗画面，不改系统亮度</string>
+    <string name="ui_status_running">遮罩运行中</string>
+    <string name="ui_status_running_extreme">极暗 · 运行中</string>
+    <string name="ui_status_off">未开启</string>
+
+    <!-- 表盘 -->
+    <string name="ui_dial_label">遮罩强度</string>
+    <string name="ui_dial_max_hint">上限 %1$s</string>
+    <string name="ui_dial_content_desc">遮罩强度 %1$s，上限 %2$s</string>
+
+    <!-- 预设胶囊 -->
+    <string name="ui_preset_desc">设为 %1$s</string>
+
+    <!-- 微调行 -->
+    <string name="ui_fine_label">精细调节 · 0.1%</string>
+    <string name="ui_fine_minus_symbol">−</string>
+    <string name="ui_fine_plus_symbol">+</string>
+    <string name="ui_fine_minus">减 0.1%</string>
+    <string name="ui_fine_plus">加 0.1%</string>
+
+    <!-- 极暗模式卡片 -->
+    <string name="ui_extreme_title_unlocked">极暗模式已解锁</string>
+    <string name="ui_extreme_desc_unlocked">最高 99.5%，单层受信任遮罩，触摸照常穿透。</string>
+    <string name="ui_extreme_title_supported">已支持 99.5% 极暗</string>
+    <string name="ui_extreme_desc_supported">当前设备无需无障碍服务即可达到 99.5% 上限。</string>
+    <string name="ui_extreme_title_locked">想更暗？解锁 99.5%</string>
+    <string name="ui_extreme_desc_locked">当前上限 %1$s 来自 Android 12+ 对普通悬浮窗的触摸安全限制。开启无障碍服务「暗幕 · 极暗遮罩」后，可用受信任遮罩突破上限；不读取屏幕内容，触摸照常穿透。</string>
+    <string name="ui_extreme_action">去开启</string>
+    <string name="ui_extreme_action_desc">打开无障碍设置，开启暗幕服务以解锁 99.5%</string>
+    <string name="ui_extreme_hint_restricted">若开关为灰色：应用信息 → 右上角 ⋮ → 允许受限制的设置</string>
+
+    <!-- 主按钮与页脚 -->
+    <string name="ui_btn_grant">授予悬浮窗权限</string>
+    <string name="ui_btn_start">开启遮罩</string>
+    <string name="ui_btn_stop">关闭遮罩</string>
+    <string name="ui_footer">仅叠加黑色遮罩 · 不修改系统亮度</string>
+
+    <!-- 提示 -->
+    <string name="ui_toast_settings_unavailable">未找到系统设置页面，请手动前往设置</string>
+    <string name="ui_toast_accessibility_unavailable">无法打开无障碍设置，请手动前往「设置 → 无障碍」</string>
+    <string name="ui_toast_start_failed">开启失败，请重试</string>
+    <string name="ui_toast_stop_failed">关闭失败，请重试</string>
+</resources>

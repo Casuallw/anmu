@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ui_bg">#FF070A0F</color>
+    <color name="ui_accent">#FFFFB45A</color>
+    <color name="ui_launcher_bg">#FF0B1018</color>
+</resources>
