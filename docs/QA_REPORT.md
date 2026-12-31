@@ -1,4 +1,25 @@
-# 暗幕（Anmu）QA 报告（阶段 5 复测 · 当前结论）
+# 暗幕（Anmu）QA 报告（阶段 6 复测 · 当前结论）
+
+## 阶段 6：v1.2.0 支持作者（2026-12-31）
+
+- 变更：主界面主按钮下新增「♡ 支持作者」胶囊入口；新增 `ui/SupportDialog.kt`（代码构建 Dialog）、`core/Support.kt`（抖音号 / 主页链接常量）、`drawable-nodpi/donate_qr.webp`（裁剪后的微信收款码）；`strings.xml` 新增支持作者文案；`MainActivity` 持有弹窗引用并在 `onDestroy` 关闭；`versionCode 3 / versionName 1.2.0`；README/DESIGN/TESTING 同步。
+- 自动化：`:app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintDebug :app:lintRelease` BUILD SUCCESSFUL（45s）；JUnit 19/19（新增 `SupportTest` 2 项）；lint debug/release 均 0 issue。
+- Release APK：117,494 字节；SHA-256 `bbbe2e4436d1786d2852d1f0caa79616701eefcc8f95dfe8576b65372500f556`；v2 签名通过，证书 SHA-256 与 v1.0.0/v1.1.0 一致（`e6d4ad41…e0c1f`）；zipalign 16 KB 页对齐通过；`aapt2 dump badging` 确认 `versionCode=3 / versionName=1.2.0`，权限仍为 4 项（无 INTERNET / 无新增权限）；资源表中 `drawable/donate_qr` 指向 `res/eS.webp`（55,528 字节，无损 WebP）。
+- 二维码裁剪与可解码性：
+  - 源图 745×1014；按暗色像素行/列投影定位二维码本体（x 214–530，y 263–579，317×317），四周外扩 30px 白色静区 → 裁剪框 (184,233)–(561,610) = 377×377；去除了绿色背景、顶部“推荐使用微信支付”、底部微信支付标识与“unknown(**磊)”名称；保留二维码本体（含中心头像与微信支付小标）及白色静区。
+  - ZXing-C++ 对源图、裁剪 PNG、无损 WebP（放大的预览亦可）及最终 APK 内 `res/eS.webp` 解码结果一致：`wxp://f2f0NtE2kQA0zY4Bqbz5vV73fJSKr1uIFDN-1o0ipWEXBGxDncf1x0YMuh09B6YnyLQ1`（74 字符，QR，EC Level Q）。
+- 抖音入口数据：`https://www.iesdouyin.com/web/api/v2/user/info/?unique_id=42351991718` 返回昵称 `Casual`、`unique_id=42351991718`、`sec_uid=MS4wLjABAAAAvvKHg8GNeVTMjNqXMmsZamPYl_PBCqInxhbLy4qwr2fJPYZRFZWAu7AmbTfaULMB`；主页链接为 `https://www.douyin.com/user/<sec_uid>`。抖音官方 `https://www.douyin.com/.well-known/assetlinks.json` 对 `www.douyin.com` 校验了 `com.ss.android.ugc.aweme`、`com.ss.android.ugc.aweme.lite`、`com.ss.android.ugc.aweme.mobile`（含现有抖音包名），因此已装抖音设备会由系统 App Links 直接拉起抖音打开该主页。由于抖音号不是 scheme 所要求的数字 uid，未使用不稳定的 `snssdk1128://` scheme，避免跳转到空白主页。
+- API 31 软件模拟器（`anmu31`，冷启动约 3 分钟）动态验证：
+  1. 在已装 v1.1.0（versionCode 2）的模拟器上 `adb install -r` 覆盖 v1.2.0 成功（versionCode 3）。
+  2. 主界面正常；UI 树确认新增「♡ 支持作者」（bounds [415,1919][664,2024]，位于主按钮与页脚之间）。
+  3. 点击入口：弹窗出现，包含「支持作者」「关闭」、副标题、「微信扫一扫 · 支持作者」「抖音号」「42351991718」「去主页 ›」；截图见 `support_dialog.png`。直接对整屏截图运行 ZXing-C++ 仍可解码出同一 `wxp://…` 链接 → 屏幕上展示的二维码（仅二维码本体）清晰可扫。
+  4. 点击抖音号整行：模拟器未安装抖音，系统以 `https://www.douyin.com/user/MS4w…` 唤起 `org.chromium.webview_shell/.WebViewBrowserActivity`（WebView 标题显示完整 URL），验证了链接与 fallback 路径；真机装抖音时的 App Links 直达依赖上述 assetlinks 校验。
+  5. 返回应用 → 重新打开弹窗 → 点「关闭」：弹窗关闭，主界面恢复且「♡ 支持作者」仍在；logcat 未见 `WindowLeaked`、`FATAL EXCEPTION`、`ANR in com.anmu.dimmer`。
+  6. 收尾：`am force-stop`、`adb emu kill`，无 emulator/qemu 残留；`uiautomator dump` 在 TCG 偶有延迟/旧树，关键状态均以截图、UI dump 重试与 dumpsys/logcat 交叉确认。
+- 本轮未覆盖：真机抖音 App Links 实际直达主页、真机微信扫码支付、Android 13–15 上弹窗渲染与刘海/横屏细节（弹窗内容已包在 ScrollView 中并按可用高度限高，横屏预期可滚动）。
+- 证据：`/root/.codebuddy/artifact/emu7/` 下 `main_v120.png`、`support_dialog.png`、`support_dialog2.png`、`after_douyin_tap.png`、`main_v120_clean.png`、`browser_after_douyin.png`；`/root/.codebuddy/artifact/donate/` 下原图、裁剪图、变体与抖音用户 JSON。
+
+---
 
 ## 阶段 5：v1.1.0 最近任务隐藏（2026-12-27）
 

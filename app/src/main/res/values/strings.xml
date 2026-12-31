@@ -45,4 +45,17 @@
     <string name="ui_toast_accessibility_unavailable">无法打开无障碍设置，请手动前往「设置 → 无障碍」</string>
     <string name="ui_toast_start_failed">开启失败，请重试</string>
     <string name="ui_toast_stop_failed">关闭失败，请重试</string>
+
+    <!-- 支持作者 -->
+    <string name="ui_support_entry">♡ 支持作者</string>
+    <string name="ui_support_entry_desc">支持作者</string>
+    <string name="ui_support_title">支持作者</string>
+    <string name="ui_support_subtitle">如果「暗幕」对你有帮助，欢迎请我喝杯咖啡，或来抖音看看。</string>
+    <string name="ui_support_qr_desc">微信收款二维码</string>
+    <string name="ui_support_qr_caption">微信扫一扫 · 支持作者</string>
+    <string name="ui_support_douyin_label">抖音号</string>
+    <string name="ui_support_douyin_action">去主页 ›</string>
+    <string name="ui_support_douyin_desc">打开抖音主页，抖音号 %1$s</string>
+    <string name="ui_support_close">关闭</string>
+    <string name="ui_support_douyin_unavailable">已复制抖音号，打开抖音搜索即可找到我</string>
 </resources>

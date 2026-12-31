@@ -2,6 +2,7 @@ package com.anmu.dimmer.ui
 
 import android.Manifest
 import android.app.Activity
+import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
@@ -93,6 +94,7 @@ class MainActivity : Activity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var timeoutRunnable: Runnable? = null
+    private var supportDialog: Dialog? = null
 
     private val stateListener = object : DimService.StateListener {
         override fun onStateChanged(newState: DimService.DimState) {
@@ -222,6 +224,8 @@ class MainActivity : Activity() {
         startAfterNotifPermission = false
         startWhenBound = false
         clearPendingRequest()
+        supportDialog?.dismiss()
+        supportDialog = null
         handler.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
@@ -407,11 +411,21 @@ class MainActivity : Activity() {
             ).apply { topMargin = dpInt(14) }
         )
         content.addView(
+            buildSupportEntry(),
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                dpInt(40)
+            ).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                topMargin = dpInt(2)
+            }
+        )
+        content.addView(
             buildFooter(),
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = dpInt(10) }
+            ).apply { topMargin = dpInt(8) }
         )
 
         scrollView.setOnApplyWindowInsetsListener { v, insets ->
@@ -705,6 +719,34 @@ class MainActivity : Activity() {
             setOnClickListener { onMainButtonClick() }
         }
         return mainButton
+    }
+
+    private fun buildSupportEntry(): Button = Button(this).flatten().apply {
+        text = getString(R.string.ui_support_entry)
+        textSize = 12f
+        typeface = mediumTypeface
+        setTextColor(UiPalette.ACCENT)
+        gravity = Gravity.CENTER
+        background = makeRoundRectRipple(
+            0x14FFB45A,
+            0x33FFB45A,
+            dpInt(1),
+            dpFloat(999f),
+            0x33FFB45A
+        )
+        setPadding(dpInt(18), 0, dpInt(18), 0)
+        contentDescription = getString(R.string.ui_support_entry_desc)
+        setOnClickListener { showSupportDialog() }
+    }
+
+    private fun showSupportDialog() {
+        if (isFinishing || isDestroyed) return
+        supportDialog?.dismiss()
+        val dialog = SupportDialog.show(this)
+        supportDialog = dialog
+        dialog.setOnDismissListener {
+            if (supportDialog === dialog) supportDialog = null
+        }
     }
 
     private fun buildFooter(): View {

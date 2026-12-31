@@ -254,3 +254,14 @@ class DimService : Service() {
   - 回到控制界面的入口保持不变：桌面图标、状态通知内容 Intent、深链/磁贴；从 launcher intent 重新打开复用现有任务，不重复建任务。
 - 兼容性：使用标准 manifest 属性，在 Android 8–15 均支持；个别深度定制 ROM 的任务列表实现可能有差异（不阻塞遮罩，只能影响卡片是否展示）。
 - 验证：API 31 软件模拟器实测 Overview 不显示「暗幕」卡片（含遮罩运行状态），后台进程与遮罩窗口持续，桌面图标可重新打开同一界面，见 QA_REPORT.md 阶段 5。
+
+## 9. v1.2.0 变更：支持作者（2026-12-31）
+
+- 主界面主按钮与页脚之间新增低干扰的「♡ 支持作者」胶囊按钮；点击打开代码构建的 `SupportDialog`（`android.app.Dialog`，无 AndroidX、无网络、无新增权限）。
+- 弹窗内容：
+  - **微信收款二维码**：`res/drawable-nodpi/donate_qr.webp`（无损 WebP，377×377，55,528 字节）。来自作者提供的微信收款码海报，按二维码暗色像素包围盒（x 214–530，y 263–579）外扩 30px 白色静区裁剪为 (184,233)–(561,610)，去掉绿色背景、顶部“推荐使用微信支付”、底部微信支付标识与“unknown(**磊)”名称，只保留二维码本体（含中心头像/微信支付小标）与白边。ZXing-C++ 校验裁剪产物可解码为原 `wxp://…` 收款链接。
+  - **抖音入口**：展示抖音号 42351991718，整行可点击。使用 `Support.DOUYIN_PROFILE_URL = https://www.douyin.com/user/<sec_uid>`（`sec_uid` 来自该抖音号的公开用户信息）。抖音官方 `assetlinks.json` 已对 `www.douyin.com` 校验 `com.ss.android.ugc.aweme` / `.lite` / `.mobile`，因此已装抖音的设备由系统 App Links 直接拉起抖音打开主页；未安装时由浏览器打开同一主页；`ActivityNotFoundException`/`SecurityException` 时复制抖音号并 Toast。不使用 `snssdk1128://user/profile/…` scheme，因为该 scheme 需要数字 uid，抖音号无法直接使用。
+- 布局：弹窗内容放在 `ScrollView` 中；`show()` 后按 `min(screenWidth - 40dp, 360dp)` 设定窗口宽，量测内容高度并钳制到 `screenHeight - 56dp`，内容超长时可滚动（横屏/小屏）；圆角、描边由自绘 `GradientDrawable` 提供，窗口背景透明、`dimAmount 0.72`。
+- 生命周期：`MainActivity` 持有 `supportDialog` 引用，再次打开前先关闭旧弹窗，`onDismiss` 清引用，`onDestroy` 中无条件关闭，避免窗口泄漏。
+- 版本：`versionCode 3 / versionName 1.2.0`。
+- 测试：`SupportTest` 校验抖音号格式与主页 URL；API 31 模拟器动态验证见 QA_REPORT.md 阶段 6。
