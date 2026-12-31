@@ -1,4 +1,24 @@
-# 暗幕（Anmu）QA 报告（阶段 7 复测 · 当前结论）
+# 暗幕（Anmu）QA 报告（阶段 8 复测 · 当前结论）
+
+## 阶段 8：v1.2.2 抖音入口直达抖音 App 原生主页（2026-12-31）
+
+- 背景：v1.2.0 / v1.2.1 使用 `https://www.douyin.com/user/<sec_uid>` 链接，部分设备不会由 App Links 截获而停留在浏览器或网页，用户反馈应“跳转到抖音再打开主页”。
+- 变更：通过公开用户信息接口取得抖音号 51255705701（昵称 Vesper）的数字 uid `524893981778240`（与 unique_id / sec_uid / nickname 交叉核对；查询脚本 `/root/.codebuddy/artifact/donate/fetch_uid.py`，接口 `/aweme/v1/web/user/profile/other/`）；`Support` 新增 `DOUYIN_UID` 与 `DOUYIN_APP_URL = snssdk1128://user/profile/524893981778240`；`SupportDialog.openDouyinProfile` 改为三级跳转：
+  1. `snssdk1128://user/profile/<uid>` 拉起抖音 App 原生主页（Intent 不带 `CATEGORY_BROWSABLE`）；
+  2. 捕获 `ActivityNotFoundException` / `SecurityException` 后回退 `https://www.douyin.com/user/<sec_uid>`（带 `CATEGORY_BROWSABLE`）；
+  3. 仍失败 → 复制抖音号 51255705701 并 Toast。
+  版本 `versionCode 5 / versionName 1.2.2`；README / TESTING / DESIGN 同步。
+- 自动化：`:app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintDebug :app:lintRelease` BUILD SUCCESSFUL（38s）；JUnit 21/21（`SupportTest` 增至 4 项，含 uid 数字格式与原生 scheme 断言）；lint debug/release 均 0 issue。
+- Release APK：117,518 字节；SHA-256 `fa338f8ce490b0890f96269685c7765225fe1ff4377ae246388829b0f323362e`；v2 签名通过，证书 SHA-256 与历史版本一致（`e6d4ad41…e0c1f`）；zipalign 16 KB 页对齐通过；`aapt2 dump badging` 确认 `versionCode=5 / versionName=1.2.2`。
+- API 31 软件模拟器（`anmu31`）动态验证（期间系统出现一次 system_server 重启与 ImmersiveModeConfirmation，等待恢复并重新拉起应用后完成；属 TCG 模拟器现象，与暗幕无关）：
+  1. `adb install -r` 从 v1.2.0 覆盖 v1.2.2 成功（versionCode 5）。
+  2. 打开「支持作者」弹窗：显示新抖音号「51255705701」，旧号 `42351991718` 不再出现；弹窗其余元素与二维码正常。
+  3. 模拟器未安装抖音：`cmd package resolve-activity -a VIEW -d 'snssdk1128://user/profile/524893981778240'` 返回 `No activity found`；点击抖音号整行后，第一个 Intent 的 `ActivityNotFoundException` 被捕获并回退到 https 链接，系统 `WebViewBrowserActivity` 打开 `https://www.douyin.com/user/MS4wLjABAAAAtaXBwbHIM47sE-LO0Bv68m7IR5Qs50tvUka6j66T7vw`（新 sec_uid），URL 正确；logcat 无 `FATAL EXCEPTION` / `ANR in com.anmu.dimmer` / `WindowLeaked`。
+  4. 说明：`snssdk1128://user/profile/<uid>` 仅能由安装了抖音（或支持该 scheme 的抖音系 App）的设备处理，本环境无抖音安装包，无法验证抖音 App 内的页面展示；已验证无抖音时回退路径、scheme 的不可解析行为与 uid/抖音号/昵称一致性。
+- 未覆盖：真机安装抖音后点击是否实际进入抖音原生主页（需真机确认）、抖音极速版等其他包名对 `snssdk1128` 的处理。
+- 证据：`/root/.codebuddy/artifact/emu8/` 下 `main_v122.png`、`support_dialog_v122.png`、`after_douyin_tap_v122.png`；uid 查询脚本与输出见 `/root/.codebuddy/artifact/donate/fetch_uid.py`。
+
+---
 
 ## 阶段 7：v1.2.1 抖音号更新（2026-12-31）
 

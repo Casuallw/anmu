@@ -3,14 +3,17 @@ package com.anmu.dimmer.core
 /**
  * 「支持作者」相关的公开信息。
  *
- * 抖音号 51255705701 的公开主页地址（sec_uid 来自该账号的公开用户信息）。
- * 使用 https 主页链接：安装了抖音的设备会由系统通过抖音官方 App Links
- * （www.douyin.com，已通过 assetlinks.json 校验）直接唤起抖音打开主页；
- * 未安装抖音时则回退到浏览器打开同一主页。
+ * 抖音号 51255705701（昵称 Vesper）的公开账号数据：
+ * - 数字用户 ID（uid）：524893981778240 —— 用于 `snssdk1128://user/profile/{uid}`，
+ *   由抖音 App 直接打开原生个人主页；
+ * - sec_uid：用于 `https://www.douyin.com/user/{sec_uid}` 网页主页，作为未安装抖音时的回退。
+ * 两者均来自该账号的公开用户信息（同一账号，nickname / unique_id 已交叉核对）。
  */
 object Support {
     const val DOUYIN_ID = "51255705701"
+    const val DOUYIN_UID = "524893981778240"
     const val DOUYIN_SEC_UID =
         "MS4wLjABAAAAtaXBwbHIM47sE-LO0Bv68m7IR5Qs50tvUka6j66T7vw"
+    const val DOUYIN_APP_URL = "snssdk1128://user/profile/$DOUYIN_UID"
     const val DOUYIN_PROFILE_URL = "https://www.douyin.com/user/$DOUYIN_SEC_UID"
 }

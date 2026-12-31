@@ -271,3 +271,14 @@ class DimService : Service() {
 - 应用内抖音号由 `42351991718` 更换为 `51255705701`（公开昵称 `Vesper`）。
 - 重新解析主页 `sec_uid`：`MS4wLjABAAAAtaXBwbHIM47sE-LO0Bv68m7IR5Qs50tvUka6j66T7vw`（来自 `https://www.iesdouyin.com/web/api/v2/user/info/?unique_id=51255705701`），`Support.DOUYIN_PROFILE_URL` 随之更新为 `https://www.douyin.com/user/<新 sec_uid>`。
 - 跳转策略、弹窗 UI、二维码图片与其余功能均未改变；版本 `versionCode 4 / versionName 1.2.1`。
+
+## 11. v1.2.2 变更：抖音入口直达抖音 App 原生主页（2026-12-31）
+
+- 问题：v1.2.0 / v1.2.1 仅使用 `https://www.douyin.com/user/<sec_uid>` 链接，部分设备不会由 App Links 截获，结果停留在浏览器或抖音网页，而不是“跳转到抖音 App 再打开主页”。
+- 方案：通过该抖音号（51255705701，昵称 Vesper）的公开用户信息取到数字用户 ID `524893981778240`（与 unique_id、sec_uid、nickname 交叉核对），新增 `Support.DOUYIN_APP_URL = snssdk1128://user/profile/524893981778240`，即抖音 App 的原生个人主页 scheme。
+- 点击顺序（`SupportDialog.openDouyinProfile`）：
+  1. 先以 `snssdk1128://user/profile/<uid>` 拉起抖音 App 原生主页（Intent 不加 `CATEGORY_BROWSABLE`，兼容只声明 DEFAULT 的 scheme 过滤器）；
+  2. 抛出 `ActivityNotFoundException` / `SecurityException`（未安装抖音或无非浏览器可处理）时，回退到 `https://www.douyin.com/user/<sec_uid>`（带 `CATEGORY_BROWSABLE`）；
+  3. 仍失败 → 复制抖音号 51255705701 并 Toast 提示。
+- 说明：抖音号是用户可改的展示 ID，不能直接作为 scheme 参数；数字 uid 才是 `snssdk1128://user/profile/…` 所要求的账号主键。
+- 测试：`SupportTest` 新增数字 uid 格式与原生 scheme 断言（SupportTest 4 项，总计 21 项）；版本 `versionCode 5 / versionName 1.2.2`；动态验证见 QA_REPORT.md 阶段 8。

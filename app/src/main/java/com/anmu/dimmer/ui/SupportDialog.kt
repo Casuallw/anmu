@@ -270,15 +270,26 @@ internal object SupportDialog {
     }
 
     private fun openDouyinProfile(activity: Activity) {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(Support.DOUYIN_PROFILE_URL)).apply {
-            addCategory(Intent.CATEGORY_BROWSABLE)
+        // 1) 优先拉起抖音 App，直达原生个人主页（需要数字 uid，非抖音号）
+        if (tryStartActivity(activity, Support.DOUYIN_APP_URL, browsable = false)) return
+        // 2) 未安装抖音（或无 App 响应 scheme）→ 用系统浏览器打开同一主页
+        if (tryStartActivity(activity, Support.DOUYIN_PROFILE_URL, browsable = true)) return
+        // 3) 都不可用 → 复制抖音号并提示
+        copyDouyinIdAndToast(activity)
+    }
+
+    private fun tryStartActivity(activity: Activity, url: String, browsable: Boolean): Boolean {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        if (browsable) {
+            intent.addCategory(Intent.CATEGORY_BROWSABLE)
         }
-        try {
+        return try {
             activity.startActivity(intent)
+            true
         } catch (e: ActivityNotFoundException) {
-            copyDouyinIdAndToast(activity)
+            false
         } catch (e: SecurityException) {
-            copyDouyinIdAndToast(activity)
+            false
         }
     }
 

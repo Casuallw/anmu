@@ -20,4 +20,16 @@ class SupportTest {
         assertTrue(Support.DOUYIN_SEC_UID.startsWith("MS4w"))
         assertFalse(Support.DOUYIN_PROFILE_URL.any { it.isWhitespace() })
     }
+
+    @Test
+    fun douyinUidIsNumeric() {
+        assertTrue(Support.DOUYIN_UID.length >= 10)
+        assertTrue(Support.DOUYIN_UID.all { it in '0'..'9' })
+    }
+
+    @Test
+    fun douyinAppUrlIsNativeProfileScheme() {
+        assertEquals("snssdk1128://user/profile/524893981778240", Support.DOUYIN_APP_URL)
+        assertTrue(Support.DOUYIN_APP_URL.endsWith(Support.DOUYIN_UID))
+    }
 }
