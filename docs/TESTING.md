@@ -227,7 +227,7 @@ adb shell dumpsys meminfo com.anmu.dimmer | grep -E "TOTAL|Native Heap|Dalvik He
 - [ ] **H3** 合并后的 APK 权限仅含：`SYSTEM_ALERT_WINDOW`、`FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_SPECIAL_USE`、`POST_NOTIFICATIONS`（及系统/库自动合并项需逐项核对，不应有 `WAKE_LOCK`、网络、定位等）。
 - [ ] **H4** 静态审查项（并记录到 QA_REPORT）：FGS 5 秒契约与早退清理、权限撤销/无障碍开关迁移、静态实例清理、Activity 绑定生命周期、PendingIntent flags/requestCode 唯一、窗口 flags/alpha、R8 后组件保留、节流仅作用于通知/磁贴。
 - [ ] **R1 最近任务隐藏（v1.1.0）**：从桌面图标启动 → 按 Home 回桌面 → 打开最近任务：不应出现「暗幕」卡片（`adb shell dumpsys activity recents | grep -i com.anmu.dimmer` 无结果）；点状态通知或桌面图标能重新打开控制界面（不重复建任务）；遮罩在后台保持运行，清理其他任务后未中断。
-- [ ] **R2 支持作者（v1.2.0）**：主界面显示「♡ 支持作者」；弹窗内二维码只含二维码本体与白色静区（无绿色背景、顶部标题、底部标识与名称文字），微信「扫一扫」可扫；点击抖音号 42351991718 整行可打开抖音主页（安装抖音时经 App Links 直达；未安装时浏览器打开；都不可用时复制抖音号并提示）；关闭/返回后无 WindowLeaked。
+- [ ] **R2 支持作者（v1.2.0+）**：主界面显示「♡ 支持作者」；弹窗内二维码只含二维码本体与白色静区（无绿色背景、顶部标题、底部标识与名称文字），微信「扫一扫」可扫；点击抖音号 51255705701 整行可打开抖音主页（安装抖音时经 App Links 直达；未安装时浏览器打开；都不可用时复制抖音号并提示）；关闭/返回后无 WindowLeaked。
 
 ---
 

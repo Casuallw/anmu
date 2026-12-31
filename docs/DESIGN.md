@@ -265,3 +265,9 @@ class DimService : Service() {
 - 生命周期：`MainActivity` 持有 `supportDialog` 引用，再次打开前先关闭旧弹窗，`onDismiss` 清引用，`onDestroy` 中无条件关闭，避免窗口泄漏。
 - 版本：`versionCode 3 / versionName 1.2.0`。
 - 测试：`SupportTest` 校验抖音号格式与主页 URL；API 31 模拟器动态验证见 QA_REPORT.md 阶段 6。
+
+## 10. v1.2.1 变更：抖音号更新（2026-12-31）
+
+- 应用内抖音号由 `42351991718` 更换为 `51255705701`（公开昵称 `Vesper`）。
+- 重新解析主页 `sec_uid`：`MS4wLjABAAAAtaXBwbHIM47sE-LO0Bv68m7IR5Qs50tvUka6j66T7vw`（来自 `https://www.iesdouyin.com/web/api/v2/user/info/?unique_id=51255705701`），`Support.DOUYIN_PROFILE_URL` 随之更新为 `https://www.douyin.com/user/<新 sec_uid>`。
+- 跳转策略、弹窗 UI、二维码图片与其余功能均未改变；版本 `versionCode 4 / versionName 1.2.1`。

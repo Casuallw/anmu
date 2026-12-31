@@ -1,4 +1,15 @@
-# 暗幕（Anmu）QA 报告（阶段 6 复测 · 当前结论）
+# 暗幕（Anmu）QA 报告（阶段 7 复测 · 当前结论）
+
+## 阶段 7：v1.2.1 抖音号更新（2026-12-31）
+
+- 变更：`Support.DOUYIN_ID` 由 `42351991718` 改为 `51255705701`；`Support.DOUYIN_SEC_UID` 更新为 `MS4wLjABAAAAtaXBwbHIM47sE-LO0Bv68m7IR5Qs50tvUka6j66T7vw`，对应主页链接 `https://www.douyin.com/user/MS4wLjABAAAAtaXBwbHIM47sE-LO0Bv68m7IR5Qs50tvUka6j66T7vw`。数据来源：`https://www.iesdouyin.com/web/api/v2/user/info/?unique_id=51255705701` 返回昵称 `Vesper`、`unique_id=51255705701`、上述 `sec_uid`（记录于 `/root/.codebuddy/artifact/donate/douyin_user_new.json`）。版本 `versionCode 4 / versionName 1.2.1`；README / TESTING / DESIGN 同步（阶段 6 记录保留 v1.2.0 时的旧号，属于历史记录）。
+- 自动化：`:app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintDebug :app:lintRelease` BUILD SUCCESSFUL（49s）；JUnit 19/19；lint debug/release 均 0 issue。
+- Release APK：117,474 字节；SHA-256 `a707ee5fa2f01cb3ddc76d4fbc5934adbacb18ae5c09851b676eb1667396064e`；v2 签名通过，证书 SHA-256 与历史版本一致（`e6d4ad41…e0c1f`）；zipalign 16 KB 页对齐通过；`aapt2 dump badging` 确认 `versionCode=4 / versionName=1.2.1`；minSdk 26 / targetSdk 35。
+- 静态核对：弹窗仍通过 `Support.DOUYIN_ID` / `Support.DOUYIN_PROFILE_URL` 取数，UI 与跳转逻辑未改；新抖音号仍为 11 位数字（与旧号等宽），无需调整布局；`app/src` 与 README 已无旧号残留（`docs/QA_REPORT.md` 阶段 6 历史记录除外）。
+- 范围说明：本轮只改数据常量与版本号，未重复运行模拟器 UI 测试；沿用阶段 6 对弹窗/二维码/回退路径的动态验证结论。
+- 证据：`/root/.codebuddy/artifact/donate/douyin_user_new.json`、构建与静态校验输出。
+
+---
 
 ## 阶段 6：v1.2.0 支持作者（2026-12-31）
 
